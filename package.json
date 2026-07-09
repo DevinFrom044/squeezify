@@ -1,0 +1,16 @@
+{
+  "name": "squeezify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local screenshot compressor and placer for Figma/FigJam.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "watch": "node scripts/build.mjs --watch"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.111.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.3"
+  }
+}

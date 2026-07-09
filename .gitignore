@@ -1,0 +1,18 @@
+node_modules/
+dist/
+
+.DS_Store
+*.log
+
+.env
+.env.*
+!.env.example
+
+supabase/.temp/
+supabase/.branches/
+
+# Local nested repo leftovers. Keep these out of the GitHub source repo.
+SQZ/
+Squeezify/
+1/
+8/

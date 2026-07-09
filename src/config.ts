@@ -1,0 +1,8 @@
+declare const __SQUEEZIFY_SUPABASE_FUNCTIONS_URL__: string;
+
+export const SUPABASE_FUNCTIONS_BASE_URL = __SQUEEZIFY_SUPABASE_FUNCTIONS_URL__.replace(
+  /\/+$/,
+  "",
+);
+
+export const ANALYTICS_ENABLED = SUPABASE_FUNCTIONS_BASE_URL.length > 0;

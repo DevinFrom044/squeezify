@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Squeezify</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: var(--figma-color-bg);
+        color: var(--figma-color-text);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 360px;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .app {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+      }
+
+      .header {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .title-row {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      h1 {
+        font-size: 18px;
+        line-height: 24px;
+        margin: 0;
+      }
+
+      .tag {
+        border: 1px solid var(--figma-color-border);
+        border-radius: 999px;
+        color: var(--figma-color-text-secondary);
+        font-size: 11px;
+        line-height: 16px;
+        padding: 2px 8px;
+        white-space: nowrap;
+      }
+
+      .subtle {
+        color: var(--figma-color-text-secondary);
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .stats {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .stat {
+        border: 1px solid var(--figma-color-border);
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .stat-value {
+        font-size: 18px;
+        font-weight: 650;
+        line-height: 24px;
+      }
+
+      .stat-label {
+        color: var(--figma-color-text-secondary);
+        font-size: 11px;
+        line-height: 16px;
+        margin-top: 2px;
+      }
+
+      .drop-zone {
+        align-items: center;
+        border: 1px dashed var(--figma-color-border-strong);
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        justify-content: center;
+        min-height: 148px;
+        overflow: hidden;
+        padding: 18px;
+        text-align: center;
+        transition:
+          border-color 120ms ease,
+          background 120ms ease;
+      }
+
+      .drop-zone.has-files {
+        border-style: solid;
+        gap: 12px;
+        min-height: 168px;
+      }
+
+      .drop-zone.dragging {
+        background: var(--figma-color-bg-brand-tertiary);
+        border-color: var(--figma-color-border-brand-strong);
+      }
+
+      .drop-title {
+        font-size: 14px;
+        font-weight: 650;
+        line-height: 20px;
+      }
+
+      .drop-empty,
+      .drop-preview {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .drop-preview {
+        display: none;
+      }
+
+      .drop-zone.has-files .drop-empty {
+        display: none;
+      }
+
+      .drop-zone.has-files .drop-preview {
+        display: flex;
+      }
+
+      .preview-stack {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        min-height: 58px;
+        overflow: hidden;
+        padding: 2px 30px;
+        width: 100%;
+      }
+
+      .preview-thumb {
+        background: var(--figma-color-bg-secondary);
+        border: 3px solid #1fc5bb;
+        border-radius: 999px;
+        box-shadow: 0 0 0 2px var(--figma-color-bg);
+        flex: 0 0 52px;
+        height: 52px;
+        margin-left: -8px;
+        object-fit: cover;
+        width: 52px;
+      }
+
+      .preview-thumb:first-child {
+        margin-left: 0;
+      }
+
+      .preview-more {
+        align-items: center;
+        background: var(--figma-color-bg-secondary);
+        border: 3px solid #1fc5bb;
+        border-radius: 999px;
+        box-shadow: 0 0 0 2px var(--figma-color-bg);
+        color: var(--figma-color-text);
+        display: flex;
+        flex: 0 0 52px;
+        font-size: 13px;
+        font-weight: 700;
+        height: 52px;
+        justify-content: center;
+        margin-left: -8px;
+        width: 52px;
+      }
+
+      .preview-actions {
+        display: none;
+        gap: 8px;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .drop-zone.has-files .preview-actions {
+        display: flex;
+      }
+
+      .secondary {
+        background: var(--figma-color-bg-secondary);
+        border: 1px solid var(--figma-color-border);
+        border-radius: 8px;
+        color: var(--figma-color-text);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 650;
+        height: 32px;
+        min-width: 104px;
+        padding: 0 12px;
+      }
+
+      .secondary:hover {
+        background: var(--figma-color-bg-hover);
+      }
+
+      .file-input {
+        display: none;
+      }
+
+      .presets {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .preset {
+        background: var(--figma-color-bg-secondary);
+        border: 1px solid var(--figma-color-border);
+        border-radius: 8px;
+        color: var(--figma-color-text);
+        cursor: pointer;
+        min-height: 64px;
+        padding: 10px;
+        text-align: left;
+      }
+
+      .preset.active {
+        background: var(--figma-color-bg-brand);
+        border-color: var(--figma-color-border-brand-strong);
+        color: var(--figma-color-text-onbrand);
+      }
+
+      .preset-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 650;
+        line-height: 18px;
+      }
+
+      .preset-description {
+        display: block;
+        font-size: 11px;
+        line-height: 15px;
+        margin-top: 3px;
+        opacity: 0.78;
+      }
+
+      .summary {
+        border: 1px solid var(--figma-color-border);
+        border-radius: 8px;
+        display: grid;
+        gap: 8px;
+        padding: 12px;
+      }
+
+      .summary-row {
+        display: flex;
+        font-size: 12px;
+        justify-content: space-between;
+        gap: 12px;
+        line-height: 18px;
+      }
+
+      .summary-row strong {
+        font-weight: 650;
+      }
+
+      .error {
+        background: var(--figma-color-bg-danger-tertiary);
+        border: 1px solid var(--figma-color-border-danger);
+        border-radius: 8px;
+        color: var(--figma-color-text-danger);
+        display: none;
+        font-size: 12px;
+        line-height: 18px;
+        padding: 10px;
+      }
+
+      .error.visible {
+        display: block;
+      }
+
+      .primary {
+        align-items: center;
+        background: var(--figma-color-bg-brand);
+        border: 0;
+        border-radius: 8px;
+        color: var(--figma-color-text-onbrand);
+        cursor: pointer;
+        display: flex;
+        font-size: 13px;
+        font-weight: 650;
+        height: 40px;
+        justify-content: center;
+        padding: 0 14px;
+        width: 100%;
+      }
+
+      .primary:disabled {
+        background: var(--figma-color-bg-disabled);
+        color: var(--figma-color-text-disabled);
+        cursor: not-allowed;
+      }
+
+      .progress {
+        color: var(--figma-color-text-secondary);
+        font-size: 12px;
+        line-height: 18px;
+        min-height: 18px;
+        text-align: center;
+      }
+
+      .progress.appearing {
+        animation: phrase-appear 420ms ease both;
+      }
+
+      @keyframes phrase-appear {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <section class="header">
+        <div class="title-row">
+          <h1>Squeezify</h1>
+          <span class="tag">Offline core</span>
+        </div>
+        <div class="subtle">Compress screenshots locally and place them into the board.</div>
+      </section>
+
+      <section class="stats" aria-label="Global stats">
+        <div class="stat">
+          <div class="stat-value" id="imagesStat">0</div>
+          <div class="stat-label">Images</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="usersStat">0</div>
+          <div class="stat-label">Users</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="timeStat">0m</div>
+          <div class="stat-label">Saved</div>
+        </div>
+      </section>
+
+      <label id="dropZone" class="drop-zone">
+        <input
+          id="fileInput"
+          class="file-input"
+          type="file"
+          accept="image/png,image/jpeg"
+          multiple
+        />
+        <span class="drop-empty">
+          <span class="drop-title">Drop up to 50 screenshots</span>
+          <span class="subtle">PNG, JPG, or JPEG. Files stay on this computer.</span>
+        </span>
+        <span class="drop-preview">
+          <span class="preview-stack" id="previewStack"></span>
+          <span class="drop-title" id="previewTitle">0 screenshots selected</span>
+          <span class="subtle">Sorted by filename before placement</span>
+          <span class="preview-actions">
+            <button class="secondary" id="addMoreButton" type="button">Add more</button>
+            <button class="secondary" id="clearAllButton" type="button">Clear all</button>
+          </span>
+        </span>
+      </label>
+
+      <section class="presets" id="presets" aria-label="Compression presets"></section>
+
+      <section class="summary" aria-label="Current batch">
+        <div class="summary-row">
+          <span>Selected</span>
+          <strong id="selectedCount">0 files</strong>
+        </div>
+        <div class="summary-row">
+          <span>Original size</span>
+          <strong id="originalSize">0 KB</strong>
+        </div>
+        <div class="summary-row">
+          <span>Compressed size</span>
+          <strong id="compressedSize">-</strong>
+        </div>
+      </section>
+
+      <div class="error" id="errorBox"></div>
+      <button class="primary" id="primaryButton" type="button" disabled>Squeeze</button>
+      <div class="progress" id="progressText"></div>
+    </main>
+    <!-- UI_SCRIPT -->
+  </body>
+</html>
