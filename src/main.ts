@@ -27,7 +27,7 @@ const INSTALL_REGISTERED_KEY = "squeezifyInstallRegistered";
 const PENDING_ANALYTICS_EVENTS_KEY = "squeezifyPendingAnalyticsEvents";
 const MAX_QUEUED_EVENTS = 100;
 
-figma.showUI(__html__, { width: 420, height: 660, themeColors: true });
+figma.showUI(__html__, { width: 422, height: 684, themeColors: true });
 
 figma.ui.onmessage = async (message: UiToMainMessage) => {
   try {

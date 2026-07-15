@@ -49,6 +49,14 @@ npm run typecheck
 npm run build
 ```
 
+Create a clean tester package:
+
+```sh
+npm run package:test
+```
+
+This writes `release/squeezify-test-package/`. Share that folder with testers; they do not need Node.js or the source repo.
+
 ## Import Into Figma
 
 1. Run `npm run build`.

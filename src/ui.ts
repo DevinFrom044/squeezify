@@ -63,10 +63,14 @@ const elements = {
   previewTitle: byId<HTMLElement>("previewTitle"),
   addMoreButton: byId<HTMLButtonElement>("addMoreButton"),
   clearAllButton: byId<HTMLButtonElement>("clearAllButton"),
+  confirmClearModal: byId<HTMLElement>("confirmClearModal"),
+  cancelClearButton: byId<HTMLButtonElement>("cancelClearButton"),
+  approveClearButton: byId<HTMLButtonElement>("approveClearButton"),
   presets: byId<HTMLElement>("presets"),
   imagesStat: byId<HTMLElement>("imagesStat"),
   usersStat: byId<HTMLElement>("usersStat"),
   timeStat: byId<HTMLElement>("timeStat"),
+  batchStatus: byId<HTMLElement>("batchStatus"),
   selectedCount: byId<HTMLElement>("selectedCount"),
   originalSize: byId<HTMLElement>("originalSize"),
   compressedSize: byId<HTMLElement>("compressedSize"),
@@ -146,12 +150,28 @@ elements.addMoreButton.addEventListener("click", (event) => {
 elements.clearAllButton.addEventListener("click", (event) => {
   event.preventDefault();
   event.stopPropagation();
-  clearFiles();
-  elements.fileInput.value = "";
-  state.compressedBytes = null;
-  state.error = null;
-  setProgressText("");
-  render();
+  if (state.files.length > 0) {
+    showClearConfirmation();
+  }
+});
+
+elements.cancelClearButton.addEventListener("click", hideClearConfirmation);
+
+elements.approveClearButton.addEventListener("click", () => {
+  hideClearConfirmation();
+  clearCurrentBatch();
+});
+
+elements.confirmClearModal.addEventListener("click", (event) => {
+  if (event.target === elements.confirmClearModal) {
+    hideClearConfirmation();
+  }
+});
+
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    hideClearConfirmation();
+  }
 });
 
 elements.primaryButton.addEventListener("click", async () => {
@@ -272,6 +292,24 @@ function clearFiles() {
   state.files = [];
 }
 
+function clearCurrentBatch() {
+  clearFiles();
+  elements.fileInput.value = "";
+  state.compressedBytes = null;
+  state.error = null;
+  setProgressText("");
+  render();
+}
+
+function showClearConfirmation() {
+  elements.confirmClearModal.classList.add("visible");
+  elements.approveClearButton.focus();
+}
+
+function hideClearConfirmation() {
+  elements.confirmClearModal.classList.remove("visible");
+}
+
 function revokePreviewUrls() {
   for (const item of state.files) {
     URL.revokeObjectURL(item.previewUrl);
@@ -351,10 +389,8 @@ function renderPresets() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `preset${preset.id === state.preset ? " active" : ""}`;
-    button.innerHTML = `
-      <span class="preset-label">${preset.label}</span>
-      <span class="preset-description">${preset.description}</span>
-    `;
+    button.textContent = preset.label;
+    button.setAttribute("aria-pressed", String(preset.id === state.preset));
     button.addEventListener("click", () => {
       state.preset = preset.id;
       postToMain({ type: "save-preset", preset: preset.id });
@@ -371,6 +407,8 @@ function render() {
   elements.originalSize.textContent = formatBytes(sumFiles(state.files));
   elements.compressedSize.textContent =
     state.compressedBytes === null ? "-" : formatBytes(state.compressedBytes);
+  elements.batchStatus.textContent = selected > 0 ? "Ready" : "Idle";
+  elements.batchStatus.classList.toggle("idle", selected === 0);
 
   if (state.error) {
     elements.errorBox.textContent = state.error;
@@ -389,7 +427,7 @@ function renderDropZonePreview(selected: number) {
   elements.previewTitle.textContent = `${selected} ${selected === 1 ? "screenshot" : "screenshots"} selected`;
   elements.previewStack.innerHTML = "";
 
-  const visibleFiles = state.files.slice(0, 6);
+  const visibleFiles = state.files.slice(0, 7);
   for (const item of visibleFiles) {
     const image = document.createElement("img");
     image.className = "preview-thumb";

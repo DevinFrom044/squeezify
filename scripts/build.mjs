@@ -1,7 +1,7 @@
 import * as esbuild from "esbuild";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const watch = process.argv.includes("--watch");
@@ -44,13 +44,15 @@ async function writeUiHtml() {
   );
 }
 
-async function buildOnce() {
+export async function buildOnce() {
   await mkdir(resolve(root, "dist"), { recursive: true });
   await Promise.all([esbuild.build(mainOptions), esbuild.build(uiOptions)]);
   await writeUiHtml();
 }
 
-if (watch) {
+const isCliRun = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+
+if (isCliRun && watch) {
   await mkdir(resolve(root, "dist"), { recursive: true });
   const mainContext = await esbuild.context(mainOptions);
   const uiContext = await esbuild.context({
@@ -72,7 +74,7 @@ if (watch) {
   await Promise.all([mainContext.watch(), uiContext.watch()]);
   await buildOnce();
   console.log("watching...");
-} else {
+} else if (isCliRun) {
   await buildOnce();
   console.log("built Squeezify");
 }

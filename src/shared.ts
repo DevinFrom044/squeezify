@@ -10,32 +10,32 @@ export type Preset = {
 export const PRESETS: Preset[] = [
   {
     id: "sharp",
-    label: "Sharp",
+    label: "High",
     quality: 0.9,
     description: "High quality",
   },
   {
     id: "balanced",
-    label: "Balanced",
+    label: "Mid",
     quality: 0.75,
-    description: "Recommended",
+    description: "Balanced",
   },
   {
     id: "tiny",
-    label: "Tiny",
+    label: "Low",
     quality: 0.55,
     description: "Smallest files",
   },
 ];
 
-export const DEFAULT_PRESET: PresetId = "balanced";
+export const DEFAULT_PRESET: PresetId = "tiny";
 export const MAX_FILES = 50;
 export const DISPLAY_WIDTH = 375;
 export const GRID_COLUMNS = 25;
 export const GRID_GAP = 80;
 export const SECTION_PADDING = 100;
 export const SECTION_GAP = 200;
-export const SECONDS_SAVED_PER_IMAGE = 20;
+export const SECONDS_SAVED_PER_IMAGE = 30;
 
 export type GlobalStats = {
   totalImagesProcessed: number;

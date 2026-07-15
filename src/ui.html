@@ -6,12 +6,12 @@
     <title>Squeezify</title>
     <style>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
         font-family:
           Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
           sans-serif;
-        background: var(--figma-color-bg);
-        color: var(--figma-color-text);
+        background: #f7f8fa;
+        color: #17181c;
       }
 
       * {
@@ -19,6 +19,7 @@
       }
 
       body {
+        background: #f7f8fa;
         margin: 0;
         min-width: 360px;
       }
@@ -28,106 +29,125 @@
         font: inherit;
       }
 
+      button {
+        -webkit-tap-highlight-color: transparent;
+      }
+
       .app {
         display: flex;
         flex-direction: column;
         gap: 16px;
-        padding: 16px;
+        min-height: 684px;
+        padding: 24px;
       }
 
       .header {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .title-row {
         align-items: center;
         display: flex;
-        justify-content: space-between;
         gap: 12px;
+        height: 40px;
+      }
+
+      .logo {
+        flex: 0 0 40px;
+        height: 40px;
+        width: 40px;
+      }
+
+      .brand-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
       }
 
       h1 {
-        font-size: 18px;
-        line-height: 24px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0;
+        line-height: 25px;
         margin: 0;
       }
 
-      .tag {
-        border: 1px solid var(--figma-color-border);
-        border-radius: 999px;
-        color: var(--figma-color-text-secondary);
+      .subtitle {
+        color: #667085;
         font-size: 11px;
-        line-height: 16px;
-        padding: 2px 8px;
-        white-space: nowrap;
-      }
-
-      .subtle {
-        color: var(--figma-color-text-secondary);
-        font-size: 12px;
-        line-height: 18px;
+        font-weight: 400;
+        line-height: 15px;
       }
 
       .stats {
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #d9e1ea;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px -8px rgba(16, 24, 40, 0.06);
         display: grid;
-        gap: 8px;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: 1fr 1px 1fr 1px 1fr;
+        height: 76px;
+        overflow: hidden;
       }
 
       .stat {
-        border: 1px solid var(--figma-color-border);
-        border-radius: 8px;
-        padding: 10px;
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        justify-content: center;
+        min-width: 0;
+      }
+
+      .stat-divider {
+        background: #e4e7ec;
+        height: 40px;
       }
 
       .stat-value {
-        font-size: 18px;
-        font-weight: 650;
-        line-height: 24px;
+        color: #17181c;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 20px;
       }
 
       .stat-label {
-        color: var(--figma-color-text-secondary);
+        color: #74777f;
         font-size: 11px;
-        line-height: 16px;
-        margin-top: 2px;
+        font-weight: 400;
+        line-height: 15px;
       }
 
       .drop-zone {
         align-items: center;
-        border: 1px dashed var(--figma-color-border-strong);
-        border-radius: 8px;
+        background: #f8fffc;
+        border: 1px dashed #14b8a6;
+        border-radius: 18px;
         cursor: pointer;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        height: 202px;
         justify-content: center;
-        min-height: 148px;
         overflow: hidden;
-        padding: 18px;
+        padding: 28px 20px;
         text-align: center;
         transition:
           border-color 120ms ease,
-          background 120ms ease;
+          background 120ms ease,
+          box-shadow 120ms ease;
       }
 
       .drop-zone.has-files {
+        align-items: stretch;
+        background: #ffffff;
+        border-color: #c9d3df;
         border-style: solid;
-        gap: 12px;
-        min-height: 168px;
+        box-shadow: 0 8px 24px -10px rgba(16, 24, 40, 0.055);
+        justify-content: flex-start;
+        padding: 16px;
       }
 
       .drop-zone.dragging {
-        background: var(--figma-color-bg-brand-tertiary);
-        border-color: var(--figma-color-border-brand-strong);
-      }
-
-      .drop-title {
-        font-size: 14px;
-        font-weight: 650;
-        line-height: 20px;
+        background: #e6fffa;
+        border-color: #14b8a6;
       }
 
       .drop-empty,
@@ -135,11 +155,17 @@
         align-items: center;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+      }
+
+      .drop-empty {
+        gap: 10px;
       }
 
       .drop-preview {
         display: none;
+        gap: 24px;
+        height: 100%;
+        width: 100%;
       }
 
       .drop-zone.has-files .drop-empty {
@@ -150,53 +176,101 @@
         display: flex;
       }
 
-      .preview-stack {
+      .upload-chip {
         align-items: center;
+        background: #ccfbf1;
+        border-radius: 999px;
+        color: #0f766e;
         display: flex;
+        height: 42px;
         justify-content: center;
-        min-height: 58px;
-        overflow: hidden;
-        padding: 2px 30px;
+        width: 42px;
+      }
+
+      .upload-chip svg {
+        height: 22px;
+        width: 22px;
+      }
+
+      .drop-title {
+        color: #17181c;
+        font-size: 16px;
+        font-weight: 760;
+        line-height: 20px;
+      }
+
+      .subtle {
+        color: #667085;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 16px;
+      }
+
+      .preview-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        text-align: left;
         width: 100%;
       }
 
-      .preview-thumb {
-        background: var(--figma-color-bg-secondary);
-        border: 3px solid #1fc5bb;
-        border-radius: 999px;
-        box-shadow: 0 0 0 2px var(--figma-color-bg);
-        flex: 0 0 52px;
-        height: 52px;
-        margin-left: -8px;
-        object-fit: cover;
-        width: 52px;
+      .preview-title {
+        color: #17181c;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 20px;
       }
 
-      .preview-thumb:first-child {
-        margin-left: 0;
+      .preview-rail {
+        align-items: center;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        display: flex;
+        gap: 7px;
+        height: 54px;
+        justify-content: center;
+        overflow: hidden;
+        padding: 0;
+        width: calc(100% - 5px);
+      }
+
+      .preview-thumb {
+        background: #ffffff;
+        border: 1px solid #e1e7ef;
+        border-radius: 8px;
+        flex: 0 0 36px;
+        height: 54px;
+        object-fit: cover;
+        width: 36px;
+      }
+
+      .preview-thumb:nth-child(1),
+      .preview-thumb:nth-child(5),
+      .preview-thumb:nth-child(6) {
+        border-color: #14b8a6;
+        border-width: 2px;
       }
 
       .preview-more {
         align-items: center;
-        background: var(--figma-color-bg-secondary);
-        border: 3px solid #1fc5bb;
-        border-radius: 999px;
-        box-shadow: 0 0 0 2px var(--figma-color-bg);
-        color: var(--figma-color-text);
+        background: #e6fffa;
+        border: 2px solid #14b8a6;
+        border-radius: 8px;
+        color: #17181c;
         display: flex;
-        flex: 0 0 52px;
-        font-size: 13px;
+        flex: 0 0 36px;
+        font-size: 12px;
         font-weight: 700;
-        height: 52px;
+        height: 54px;
         justify-content: center;
-        margin-left: -8px;
-        width: 52px;
+        width: 36px;
       }
 
       .preview-actions {
         display: none;
-        gap: 8px;
-        justify-content: center;
+        gap: 12px;
+        justify-content: flex-end;
         width: 100%;
       }
 
@@ -204,21 +278,27 @@
         display: flex;
       }
 
-      .secondary {
-        background: var(--figma-color-bg-secondary);
-        border: 1px solid var(--figma-color-border);
-        border-radius: 8px;
-        color: var(--figma-color-text);
+      .icon-button {
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #d9e1ea;
+        border-radius: 999px;
+        color: #17181c;
         cursor: pointer;
-        font-size: 12px;
-        font-weight: 650;
+        display: flex;
         height: 32px;
-        min-width: 104px;
-        padding: 0 12px;
+        justify-content: center;
+        padding: 0;
+        width: 32px;
       }
 
-      .secondary:hover {
-        background: var(--figma-color-bg-hover);
+      .icon-button:hover {
+        background: #f8fafc;
+      }
+
+      .icon-button svg {
+        height: 16px;
+        width: 16px;
       }
 
       .file-input {
@@ -226,72 +306,106 @@
       }
 
       .presets {
+        align-items: center;
+        background: #f1f5f9;
+        border: 1px solid #d9e1ea;
+        border-radius: 16px;
         display: grid;
-        gap: 8px;
+        gap: 0;
         grid-template-columns: repeat(3, 1fr);
+        height: 40px;
+        padding: 3px;
       }
 
       .preset {
-        background: var(--figma-color-bg-secondary);
-        border: 1px solid var(--figma-color-border);
-        border-radius: 8px;
-        color: var(--figma-color-text);
+        align-items: center;
+        background: transparent;
+        border: 0;
+        border-radius: 12px;
+        color: #667085;
         cursor: pointer;
-        min-height: 64px;
-        padding: 10px;
-        text-align: left;
+        display: flex;
+        font-size: 13px;
+        font-weight: 600;
+        height: 100%;
+        justify-content: center;
+        line-height: 16px;
+        padding: 0 10px;
       }
 
       .preset.active {
-        background: var(--figma-color-bg-brand);
-        border-color: var(--figma-color-border-brand-strong);
-        color: var(--figma-color-text-onbrand);
-      }
-
-      .preset-label {
-        display: block;
-        font-size: 13px;
-        font-weight: 650;
-        line-height: 18px;
-      }
-
-      .preset-description {
-        display: block;
-        font-size: 11px;
-        line-height: 15px;
-        margin-top: 3px;
-        opacity: 0.78;
+        background: #ffffff;
+        border: 1px solid #d9e1ea;
+        box-shadow: 0 4px 10px -6px rgba(16, 24, 40, 0.08);
+        color: #17181c;
+        font-weight: 700;
       }
 
       .summary {
-        border: 1px solid var(--figma-color-border);
-        border-radius: 8px;
+        background: #ffffff;
+        border: 1px solid #d9e1ea;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px -8px rgba(16, 24, 40, 0.06);
         display: grid;
         gap: 8px;
-        padding: 12px;
+        height: 116px;
+        padding: 12px 16px;
+      }
+
+      .summary-header,
+      .summary-row {
+        align-items: center;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .summary-title {
+        color: #17181c;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 15px;
+      }
+
+      .status-chip {
+        align-items: center;
+        background: #e6fffa;
+        border-radius: 999px;
+        color: #0f766e;
+        display: flex;
+        font-size: 10px;
+        font-weight: 700;
+        height: 20px;
+        justify-content: center;
+        min-width: 47px;
+        padding: 0 8px;
+      }
+
+      .status-chip.idle {
+        background: #f2f4f7;
+        color: #74777f;
       }
 
       .summary-row {
-        display: flex;
-        font-size: 12px;
-        justify-content: space-between;
-        gap: 12px;
-        line-height: 18px;
+        color: #667085;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 15px;
       }
 
       .summary-row strong {
-        font-weight: 650;
+        color: #17181c;
+        font-weight: 700;
       }
 
       .error {
-        background: var(--figma-color-bg-danger-tertiary);
-        border: 1px solid var(--figma-color-border-danger);
-        border-radius: 8px;
-        color: var(--figma-color-text-danger);
+        background: #fef3f2;
+        border: 1px solid #fda29b;
+        border-radius: 12px;
+        color: #d92d20;
         display: none;
         font-size: 12px;
         line-height: 18px;
-        padding: 10px;
+        padding: 10px 12px;
       }
 
       .error.visible {
@@ -300,36 +414,122 @@
 
       .primary {
         align-items: center;
-        background: var(--figma-color-bg-brand);
+        background: #17181c;
         border: 0;
-        border-radius: 8px;
-        color: var(--figma-color-text-onbrand);
+        border-radius: 14px;
+        color: #ffffff;
         cursor: pointer;
         display: flex;
-        font-size: 13px;
-        font-weight: 650;
-        height: 40px;
+        font-size: 15px;
+        font-weight: 760;
+        height: 46px;
         justify-content: center;
         padding: 0 14px;
         width: 100%;
       }
 
       .primary:disabled {
-        background: var(--figma-color-bg-disabled);
-        color: var(--figma-color-text-disabled);
+        background: #e4e7ec;
+        color: #98a2b3;
         cursor: not-allowed;
       }
 
       .progress {
-        color: var(--figma-color-text-secondary);
-        font-size: 12px;
-        line-height: 18px;
-        min-height: 18px;
+        color: #667085;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 15px;
+        min-height: 15px;
         text-align: center;
       }
 
       .progress.appearing {
         animation: phrase-appear 420ms ease both;
+      }
+
+      .modal-layer {
+        align-items: center;
+        background: rgba(11, 18, 32, 0.38);
+        display: none;
+        inset: 0;
+        justify-content: center;
+        padding: 40px;
+        position: fixed;
+        z-index: 10;
+      }
+
+      .modal-layer.visible {
+        display: flex;
+      }
+
+      .modal {
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #d9e1ea;
+        border-radius: 22px;
+        box-shadow: 0 18px 42px -10px rgba(16, 24, 40, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+        max-width: 342px;
+        padding: 20px 20px 18px;
+        width: 100%;
+      }
+
+      .modal-icon {
+        align-items: center;
+        background: #fef3f2;
+        border-radius: 999px;
+        color: #d92d20;
+        display: flex;
+        height: 44px;
+        justify-content: center;
+        width: 44px;
+      }
+
+      .modal h2 {
+        color: #17181c;
+        font-size: 19px;
+        font-weight: 760;
+        line-height: 24px;
+        margin: 0;
+        text-align: center;
+      }
+
+      .modal p {
+        color: #667085;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 17px;
+        margin: 0;
+        text-align: center;
+      }
+
+      .modal-actions {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+      }
+
+      .modal-button {
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 760;
+        height: 40px;
+      }
+
+      .modal-button.cancel {
+        background: #f8fafc;
+        border: 1px solid #d9e1ea;
+        color: #17181c;
+      }
+
+      .modal-button.approve {
+        background: #17181c;
+        border: 1px solid #17181c;
+        color: #ffffff;
       }
 
       @keyframes phrase-appear {
@@ -348,22 +548,29 @@
   <body>
     <main class="app">
       <section class="header">
-        <div class="title-row">
+        <svg class="logo" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <rect width="100" height="100" rx="50" fill="#01011C" />
+          <path d="M44.8276 66.3789V73.2754C44.8276 73.7327 45.0092 74.1712 45.3326 74.4946C45.6559 74.8179 46.0945 74.9996 46.5517 74.9996H73.2759C73.7331 74.9996 74.1717 74.8179 74.495 74.4946C74.8184 74.1712 75 73.7327 75 73.2754V46.5513C75 46.094 74.8184 45.6555 74.495 45.3321C74.1717 45.0088 73.7331 44.8271 73.2759 44.8271H66.3793C66.373 50.5411 64.1004 56.0192 60.06 60.0596C56.0197 64.1 50.5415 66.3726 44.8276 66.3789Z" fill="#009AFF" />
+          <path d="M44.8287 46.5513V64.6547C50.0873 64.6547 55.1305 62.5658 58.8489 58.8474C62.5673 55.129 64.6562 50.0858 64.6562 44.8271H46.5528C46.0955 44.8271 45.657 45.0088 45.3337 45.3321C45.0103 45.6555 44.8287 46.094 44.8287 46.5513Z" fill="#9013FE" />
+          <path d="M25.0003 44.8278C25.0004 49.7879 26.8596 54.5678 30.2109 58.2244C33.5623 61.881 38.1625 64.1486 43.1038 64.5799V46.5519C43.1038 45.6374 43.4671 44.7603 44.1138 44.1136C44.7604 43.4669 45.6375 43.1036 46.5521 43.1036H64.5801C64.1349 38.0145 61.7426 33.2936 57.902 29.9251C54.0613 26.5565 49.0687 24.8004 43.965 25.0227C38.8613 25.245 34.0403 27.4287 30.5072 31.1184C26.974 34.8081 25.0013 39.7192 25.0003 44.8278Z" fill="#FDD426" />
+        </svg>
+        <div class="brand-copy">
           <h1>Squeezify</h1>
-          <span class="tag">Offline core</span>
+          <div class="subtitle">by GuruApps Design Team</div>
         </div>
-        <div class="subtle">Compress screenshots locally and place them into the board.</div>
       </section>
 
       <section class="stats" aria-label="Global stats">
         <div class="stat">
-          <div class="stat-value" id="imagesStat">0</div>
-          <div class="stat-label">Images</div>
-        </div>
-        <div class="stat">
           <div class="stat-value" id="usersStat">0</div>
           <div class="stat-label">Users</div>
         </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-value" id="imagesStat">0</div>
+          <div class="stat-label">Images</div>
+        </div>
+        <div class="stat-divider"></div>
         <div class="stat">
           <div class="stat-value" id="timeStat">0m</div>
           <div class="stat-label">Saved</div>
@@ -379,30 +586,55 @@
           multiple
         />
         <span class="drop-empty">
+          <span class="upload-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 5v14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
+              <path d="m6.5 13.5 5.5 5.5 5.5-5.5" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
           <span class="drop-title">Drop up to 50 screenshots</span>
           <span class="subtle">PNG, JPG, or JPEG. Files stay on this computer.</span>
         </span>
         <span class="drop-preview">
-          <span class="preview-stack" id="previewStack"></span>
-          <span class="drop-title" id="previewTitle">0 screenshots selected</span>
-          <span class="subtle">Sorted by filename before placement</span>
+          <span class="preview-copy">
+            <span class="preview-title" id="previewTitle">0 screenshots selected</span>
+            <span class="subtle">Filename order will be preserved</span>
+          </span>
+          <span class="preview-rail" id="previewStack"></span>
           <span class="preview-actions">
-            <button class="secondary" id="addMoreButton" type="button">Add more</button>
-            <button class="secondary" id="clearAllButton" type="button">Clear all</button>
+            <button class="icon-button" id="addMoreButton" type="button" aria-label="Add more screenshots">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 5v14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
+                <path d="M5 12h14" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" />
+              </svg>
+            </button>
+            <button class="icon-button" id="clearAllButton" type="button" aria-label="Clear selected screenshots">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M10 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <path d="m6 7 1 13h10l1-13" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M9 7V4h6v3" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </button>
           </span>
         </span>
       </label>
 
-      <section class="presets" id="presets" aria-label="Compression presets"></section>
+      <section class="presets" id="presets" aria-label="Compression quality"></section>
 
       <section class="summary" aria-label="Current batch">
+        <div class="summary-header">
+          <span class="summary-title">Current batch</span>
+          <span class="status-chip idle" id="batchStatus">Idle</span>
+        </div>
         <div class="summary-row">
           <span>Selected</span>
           <strong id="selectedCount">0 files</strong>
         </div>
         <div class="summary-row">
           <span>Original size</span>
-          <strong id="originalSize">0 KB</strong>
+          <strong id="originalSize">0 B</strong>
         </div>
         <div class="summary-row">
           <span>Compressed size</span>
@@ -414,6 +646,26 @@
       <button class="primary" id="primaryButton" type="button" disabled>Squeeze</button>
       <div class="progress" id="progressText"></div>
     </main>
+
+    <div class="modal-layer" id="confirmClearModal" role="dialog" aria-modal="true" aria-labelledby="confirmClearTitle">
+      <section class="modal">
+        <div class="modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none">
+            <path d="M4 7h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M10 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="m6 7 1 13h10l1-13" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M9 7V4h6v3" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2 id="confirmClearTitle">Delete selected screenshots?</h2>
+        <p>This will clear the current batch from the plugin. Screenshots on your computer stay untouched.</p>
+        <div class="modal-actions">
+          <button class="modal-button cancel" id="cancelClearButton" type="button">Cancel</button>
+          <button class="modal-button approve" id="approveClearButton" type="button">Approve</button>
+        </div>
+      </section>
+    </div>
     <!-- UI_SCRIPT -->
   </body>
 </html>

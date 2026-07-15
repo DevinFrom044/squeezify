@@ -129,7 +129,7 @@ Definitions:
 
 - `total processed images`: count of successfully placed screenshots.
 - `total users`: anonymous first launches, effectively unique plugin installations that opened at least once.
-- `total saved time`: `total processed images * 20 seconds`.
+- `total saved time`: `total processed images * 30 seconds`.
 
 The time-saved formula is intentionally simple and can be changed later after real workflow measurement.
 
